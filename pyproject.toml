@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spx-gravity"
+version = "31.0.0"
+description = "SPX 0DTE closing gravity model built on Databento OPRA data"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Chenqi Wu" }]
+keywords = ["options", "0dte", "gamma-exposure", "svi", "volatility-surface", "spx"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Intended Audience :: Financial and Insurance Industry",
+]
+dependencies = [
+    "databento>=0.34",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "pyflakes>=3.1"]
+
+[project.scripts]
+spx-gravity = "spx_gravity.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/Chenqi-Wu/SPX_0dte"
+Changelog = "https://github.com/Chenqi-Wu/SPX_0dte/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+packages = ["spx_gravity"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+# The model core is intentionally dense numerical code with short, formula-shaped
+# names; only correctness-relevant rules are enforced.
+select = ["E9", "F63", "F7", "F82"]
